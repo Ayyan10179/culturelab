@@ -3,16 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XI Studio</title>
+  <title>XI Studio | Custom A4 Posters</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 20px; text-align: center; }
-    h1 { margin-bottom: 5px; }
-    .sub { color: #aaa; margin-top: 0; }
-    .banner { background: #1e90ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; margin: 15px auto; max-width: 650px; }
-    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 850px; margin: 20px auto; }
-    .tab { background: #222; color: #fff; border: 1px solid #444; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.9em; }
-    .tab.active, .tab:hover { background: #fff; color: #000; border-color: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; max-width: 1000px; margin: 20px auto; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 0; text-align: center; }
+    
+    /* Top Bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; background: #181818; padding: 12px 18px; border-bottom: 1px solid #2a2a2a; position: sticky; top: 0; z-index: 90; }
+    .menu-btn { background: #262626; color: #fff; border: 1px solid #444; padding: 8px 14px; border-radius: 8px; font-size: 0.95em; font-weight: bold; cursor: pointer; }
+    .menu-btn:hover { background: #333; }
+    .brand-title { font-size: 1.2em; font-weight: bold; margin: 0; letter-spacing: 1px; }
+
+    /* Sidebar & Overlay */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 99; }
+    .overlay.open { display: block; }
+    .sidebar { position: fixed; top: 0; left: -300px; width: 285px; height: 100%; background: #181818; border-right: 1px solid #333; z-index: 100; transition: left 0.25s ease; padding: 18px; text-align: left; overflow-y: auto; }
+    .sidebar.open { left: 0; }
+    .side-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2c2c2c; padding-bottom: 12px; margin-bottom: 16px; }
+    .close-btn { background: none; border: none; color: #aaa; font-size: 1.5em; cursor: pointer; }
+    .side-section { margin-bottom: 22px; }
+    .side-label { font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 8px; font-weight: bold; }
+
+    /* Search Input */
+    .search-box { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; font-size: 0.95em; }
+    .search-box:focus { outline: none; border-color: #1e90ff; }
+
+    /* Vertical Category Links */
+    .cat-btn { display: block; width: 100%; text-align: left; background: transparent; color: #ddd; border: none; padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: 0.95em; margin-bottom: 4px; }
+    .cat-btn:hover, .cat-btn.active { background: #2b2b2b; color: #fff; font-weight: bold; }
+
+    /* Sidebar FAQs */
+    details { background: #222; border: 1px solid #333; border-radius: 6px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.88em; }
+    summary { font-weight: bold; cursor: pointer; color: #fff; }
+    details p { color: #bbb; margin: 8px 0 0; line-height: 1.4; }
+
+    /* Main Content & Grid */
+    .main { padding: 20px; }
+    .sub { color: #aaa; margin: 4px 0 14px; font-size: 0.95em; }
+    .banner { background: #1e90ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; margin: 0 auto 20px; max-width: 650px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto; }
     .card { background: #1e1e1e; padding: 14px; border-radius: 10px; border: 1px solid #333; display: flex; flex-direction: column; justify-content: space-between; }
     .card img { width: 100%; border-radius: 6px; background: #2a2a2a; aspect-ratio: 3/4; object-fit: cover; }
     .card h3 { font-size: 1.05em; margin: 12px 0 4px; }
@@ -22,22 +51,65 @@
 </head>
 <body>
 
-  <h1>XI Studio</h1>
-  <p class="sub">Printed fresh every Tuesday & Thursday • Local Drop-off</p>
-  <div class="banner">Deal: Any 2 Catalogue Posters for £5 (Normally £3 each)</div>
-
-  <div class="tabs" id="tabs">
-    <button class="tab active" onclick="filterPosters('ALL', this)">All (59)</button>
-    <button class="tab" onclick="filterPosters('Football', this)">Football (15)</button>
-    <button class="tab" onclick="filterPosters('World Cup', this)">World Cup (11)</button>
-    <button class="tab" onclick="filterPosters('F1', this)">F1 (7)</button>
-    <button class="tab" onclick="filterPosters('Boxing', this)">Boxing (2)</button>
-    <button class="tab" onclick="filterPosters('Cars', this)">Cars (8)</button>
-    <button class="tab" onclick="filterPosters('Cities', this)">Cities (10)</button>
-    <button class="tab" onclick="filterPosters('Streetwear', this)">Streetwear (6)</button>
+  <!-- Sticky Top Bar -->
+  <div class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu & Search</button>
+    <h1 class="brand-title">XI STUDIO</h1>
+    <div style="width: 40px;"></div>
   </div>
 
-  <div class="grid" id="poster-grid"></div>
+  <!-- Dark Backdrop & Collapsible Sidebar -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-header">
+      <strong>XI Studio Menu</strong>
+      <button class="close-btn" onclick="toggleSidebar()">&times;</button>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">Search Posters</div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Type code or category..." onkeyup="handleSearch()">
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">Categories</div>
+      <button class="cat-btn active" onclick="selectCat('ALL', this)">All Posters (59)</button>
+      <button class="cat-btn" onclick="selectCat('Football', this)">Football (15)</button>
+      <button class="cat-btn" onclick="selectCat('World Cup', this)">World Cup (11)</button>
+      <button class="cat-btn" onclick="selectCat('F1', this)">F1 (7)</button>
+      <button class="cat-btn" onclick="selectCat('Boxing', this)">Boxing (2)</button>
+      <button class="cat-btn" onclick="selectCat('Cars', this)">Cars (8)</button>
+      <button class="cat-btn" onclick="selectCat('Cities', this)">Cities (10)</button>
+      <button class="cat-btn" onclick="selectCat('Streetwear', this)">Streetwear (6)</button>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">FAQs</div>
+      <details>
+        <summary>What size & price are they?</summary>
+        <p>All posters are crisp A4 size. £3 each, or grab any 2 catalogue posters for £5.</p>
+      </details>
+      <details>
+        <summary>When do I get my poster?</summary>
+        <p>Orders are printed fresh every Monday & Thursday and dropped off locally at school or football.</p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p>Tap Order via WhatsApp to confirm your spot in the next print batch, then pay via cash or bank transfer on drop-off.</p>
+      </details>
+      <details>
+        <summary>Can I request a custom poster?</summary>
+        <p>Yes! Small tweaks to existing styles are £3, and full custom designs start from £3.50.</p>
+      </details>
+    </div>
+  </aside>
+
+  <!-- Main Page -->
+  <div class="main">
+    <p class="sub">Printed fresh every Monday & Thursday • Local Drop-off</p>
+    <div class="banner">Deal: Any 2 Catalogue Posters for £5 (Normally £3 each)</div>
+    <div class="grid" id="poster-grid"></div>
+  </div>
 
   <script>
     const posters = [];
@@ -60,25 +132,34 @@
 
     const grid = document.getElementById("poster-grid");
     const base = "https://" + "wa.me/447405776900?text=";
+    let currentCat = "ALL";
 
-    function render(category) {
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("overlay").classList.toggle("open");
+    }
+
+    function render() {
       grid.innerHTML = "";
-      const list = category === "ALL" ? posters : posters.filter(p => p.cat === category);
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = posters.filter(p => {
+        const matchCat = currentCat === "ALL" || p.cat === currentCat;
+        const matchSearch = p.code.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
 
-      list.forEach(p => {
+      filtered.forEach(p => {
         const msg = encodeURIComponent("Yo! Can you put me down for " + p.code + " (£3) in the next print batch?");
-        const waLink = base + msg;
         grid.innerHTML +=
           '<div class="card">' +
             '<img src="' + encodeURI(p.file) + '" alt="' + p.code + '" loading="lazy">' +
             '<h3>' + p.code + '</h3>' +
             '<div class="price">£3.00</div>' +
-            '<a class="btn" href="' + waLink + '">Order via WhatsApp</a>' +
+            '<a class="btn" href="' + base + msg + '">Order via WhatsApp</a>' +
           '</div>';
       });
 
       const customMsg = encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
-      const customLink = base + customMsg;
       grid.innerHTML +=
         '<div class="card">' +
           '<div style="padding:30px 10px; background:#252525; border-radius:6px; color:#bbb; font-size:0.95em;">' +
@@ -86,17 +167,24 @@
           '</div>' +
           '<h3>Custom Poster Design</h3>' +
           '<div class="price">From £3.50</div>' +
-          '<a class="btn" href="' + customLink + '">Request Custom</a>' +
+          '<a class="btn" href="' + base + customMsg + '">Request Custom</a>' +
         '</div>';
     }
 
-    function filterPosters(category, btn) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    function selectCat(cat, btn) {
+      currentCat = cat;
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      render(category);
+      render();
+      toggleSidebar();
     }
 
-    render("ALL");
+    function handleSearch() {
+      render();
+    }
+
+    render();
   </script>
 
 </body>
