@@ -59,7 +59,7 @@
     for (let i = 1; i <= 6; i++) posters.push({ cat: "Streetwear", code: "STREET" + i, file: "STREET" + i + ".png" });
 
     const grid = document.getElementById("poster-grid");
-    const num = "447405776900";
+    const base = "https://" + "wa.me/447405776900?text=";
 
     function render(category) {
       grid.innerHTML = "";
@@ -67,18 +67,18 @@
 
       list.forEach(p => {
         const msg = encodeURIComponent("Yo! Can you put me down for " + p.code + " (£3) in the next print batch?");
-        const waLink = "https://whatsapp.com" + num + "&text=" + msg;
+        const waLink = base + msg;
         grid.innerHTML +=
           '<div class="card">' +
             '<img src="' + encodeURI(p.file) + '" alt="' + p.code + '" loading="lazy">' +
             '<h3>' + p.code + '</h3>' +
             '<div class="price">£3.00</div>' +
-            '<a class="btn" href="' + waLink + '" target="_blank">Order via WhatsApp</a>' +
+            '<a class="btn" href="' + waLink + '">Order via WhatsApp</a>' +
           '</div>';
       });
 
       const customMsg = encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
-      const customLink = "https://whatsapp.com" + num + "&text=" + customMsg;
+      const customLink = base + customMsg;
       grid.innerHTML +=
         '<div class="card">' +
           '<div style="padding:30px 10px; background:#252525; border-radius:6px; color:#bbb; font-size:0.95em;">' +
@@ -86,7 +86,7 @@
           '</div>' +
           '<h3>Custom Poster Design</h3>' +
           '<div class="price">From £3.50</div>' +
-          '<a class="btn" href="' + customLink + '" target="_blank">Request Custom</a>' +
+          '<a class="btn" href="' + customLink + '">Request Custom</a>' +
         '</div>';
     }
 
