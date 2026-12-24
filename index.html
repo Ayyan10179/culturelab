@@ -118,3 +118,192 @@
     <span id="barCount">1 Poster in Basket</span>
     <span id="barTotal">View Basket • £3.00 →</span>
   </div>
+  <script>
+    const posters = [];
+    for (let i = 1; i <= 15; i++) posters.push({ cat: "Football", code: "FOOTBALL" + i, file: "FOOTBALL" + i + ".png" });
+    for (let i = 1; i <= 11; i++) posters.push({ cat: "World Cup", code: "FIFA " + i, file: "FIFA (" + i + ").png" });
+    const f1Tracks = [
+      ["F1 MONACO", "TRACK_001_MONACO.png"],
+      ["F1 SILVERSTONE", "TRACK_002_SILVERSTONE.png"],
+      ["F1 SPA", "TRACK_003_SPA.png"],
+      ["F1 SUZUKA", "TRACK_004_SUZUKA.png"],
+      ["F1 MONZA", "TRACK_005_MONZA.png"],
+      ["F1 INTERLAGOS", "TRACK_006_INTERLAGOS.png"],
+      ["F1 ABU DHABI", "TRACK_007_ABU DHABI.png"]
+    ];
+    f1Tracks.forEach(function(t) { posters.push({ cat: "F1", code: t[0], file: t[1] }); });
+    for (let i = 1; i <= 2; i++) posters.push({ cat: "Boxing", code: "BOXING " + i, file: "BOXING_" + i + ".png" });
+    for (let i = 1; i <= 8; i++) posters.push({ cat: "Cars", code: "CAR" + i, file: "CAR" + i + ".png" });
+    for (let i = 1; i <= 10; i++) posters.push({ cat: "Cities", code: "CITY" + i, file: "CITY" + i + ".png" });
+    for (let i = 1; i <= 6; i++) posters.push({ cat: "Streetwear", code: "STREET" + i, file: "STREET" + i + ".png" });
+
+    const grid = document.getElementById("poster-grid");
+    const base = "https://" + "wa.me/447405776900?text=";
+    let currentCat = "ALL";
+    let basket = [];
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("overlay").classList.toggle("open");
+    }
+
+    function closeAll() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("basketModal").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    function calcPrice(count) {
+      return (Math.floor(count / 2) * 5) + ((count % 2) * 3);
+    }
+
+    function addToBasket(code, btn) {
+      basket.push(code);
+      updateBasketUI();
+      btn.textContent = "Added ✓";
+      btn.style.background = "#4ade80";
+      setTimeout(function() {
+        btn.textContent = "+ Add to Basket";
+        btn.style.background = "#fff";
+      }, 700);
+    }
+
+    function removeFromBasket(index) {
+      basket.splice(index, 1);
+      updateBasketUI();
+      if (basket.length === 0) closeAll();
+      else renderBasketModal();
+    }
+
+    function updateBasketUI() {
+      const count = basket.length;
+      const total = calcPrice(count);
+      document.getElementById("top-count").textContent = count;
+      const bar = document.getElementById("basketBar");
+      if (count > 0) {
+        bar.classList.add("show");
+        document.getElementById("barCount").textContent = count + (count === 1 ? " Poster in Basket" : " Posters in Basket");
+        document.getElementById("barTotal").textContent = "View Basket • £" + total.toFixed(2) + " →";
+      } else {
+        bar.classList.remove("show");
+      }
+    }
+
+    function openBasket() {
+      if (basket.length === 0) return;
+      renderBasketModal();
+      document.getElementById("basketModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function renderBasketModal() {
+      const itemsDiv = document.getElementById("basketItems");
+      itemsDiv.innerHTML = "";
+      basket.forEach(function(code, idx) {
+        const row = document.createElement("div");
+        row.className = "basket-item";
+        const label = document.createElement("span");
+        label.textContent = code;
+        const rmBtn = document.createElement("button");
+        rmBtn.className = "remove-btn";
+        rmBtn.textContent = "Remove";
+        rmBtn.onclick = function() { removeFromBasket(idx); };
+        row.appendChild(label);
+        row.appendChild(rmBtn);
+        itemsDiv.appendChild(row);
+      });
+
+      const count = basket.length;
+      const total = calcPrice(count);
+      const saved = (count * 3) - total;
+      const totalBox = document.getElementById("totalBox");
+      totalBox.innerHTML = "";
+
+      const mainLine = document.createElement("div");
+      mainLine.className = "total-main";
+      mainLine.textContent = "Total (" + count + (count === 1 ? " poster" : " posters") + "): £" + total.toFixed(2);
+      totalBox.appendChild(mainLine);
+
+      if (saved > 0) {
+        const dealLine = document.createElement("div");
+        dealLine.className = "deal-tag";
+        dealLine.textContent = "2 for £5 deal applied (You saved £" + saved + "!)";
+        totalBox.appendChild(dealLine);
+      } else if (count === 1) {
+        const tipLine = document.createElement("div");
+        tipLine.className = "deal-tag";
+        tipLine.textContent = "Tip: Add 1 more poster to get both for £5!";
+        totalBox.appendChild(tipLine);
+      }
+
+      const listText = basket.map(function(c) { return "- " + c; }).join("\n");
+      const msg = encodeURIComponent("Yo! Can you put me down for these posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
+      document.getElementById("checkoutBtn").href = base + msg;
+    }
+
+    function render() {
+      grid.innerHTML = "";
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = posters.filter(function(p) {
+        const matchCat = currentCat === "ALL" || p.cat === currentCat;
+        const matchSearch = p.code.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      filtered.forEach(function(p) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const img = document.createElement("img");
+        img.src = encodeURI(p.file);
+        img.alt = p.code;
+        img.loading = "lazy";
+        const title = document.createElement("h3");
+        title.textContent = p.code;
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = "£3.00";
+        const addBtn = document.createElement("button");
+        addBtn.className = "btn btn-add";
+        addBtn.textContent = "+ Add to Basket";
+        addBtn.onclick = function() { addToBasket(p.code, addBtn); };
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(addBtn);
+        grid.appendChild(card);
+      });
+
+      const customCard = document.createElement("div");
+      customCard.className = "card";
+      const customBox = document.createElement("div");
+      customBox.className = "custom-box";
+      customBox.textContent = "Want a specific player, club, car, or custom idea?";
+      const customTitle = document.createElement("h3");
+      customTitle.textContent = "Custom Poster Design";
+      const customPrice = document.createElement("div");
+      customPrice.className = "price";
+      customPrice.textContent = "From £3.50";
+      const customBtn = document.createElement("a");
+      customBtn.className = "btn";
+      customBtn.textContent = "Request Custom";
+      customBtn.href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
+      customCard.appendChild(customBox);
+      customCard.appendChild(customTitle);
+      customCard.appendChild(customPrice);
+      customCard.appendChild(customBtn);
+      grid.appendChild(customCard);
+    }
+
+    function selectCat(cat, btn) {
+      currentCat = cat;
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".cat-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      render();
+      closeAll();
+    }
+
+    render();
+  </script>
+</body>
+</html>
