@@ -11,7 +11,7 @@
     .card { background: #1e1e1e; padding: 15px; border-radius: 10px; border: 1px solid #333; }
     .card img { width: 100%; border-radius: 6px; background: #2a2a2a; aspect-ratio: 3/4; object-fit: cover; }
     .price { font-size: 1.2em; color: #4ade80; font-weight: bold; margin: 8px 0; }
-    .btn { display: inline-block; background: #25D366; color: #000; padding: 10px 15px; border-radius: 6px; border: none; font-weight: bold; margin-top: 8px; cursor: pointer; font-size: 1em; }
+    .btn { display: inline-block; background: #25D366; color: #000; padding: 10px 15px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 8px; cursor: pointer; font-size: 1em; }
   </style>
 </head>
 <body>
@@ -29,23 +29,25 @@
     for (let i = 1; i <= 15; i++) {
       const code = "FOOTBALL" + i;
       const msg = encodeURIComponent("Yo! Can you put me down for " + code + " (£3) in the next print batch?");
+      const waLink = "https://wa.me" + num + "?text=" + msg;
       grid.innerHTML += `
         <div class="card">
           <img src="${code}.png" alt="${code}">
           <h3>${code}</h3>
           <div class="price">£3.00</div>
-          <a class="btn" href="https://whatsapp.com{num}&text=${msg}" target="_blank">Order via WhatsApp</a>
+          <a class="btn" href="${waLink}" target="_blank">Order via WhatsApp</a>
         </div>
       `;
     }
 
     const customMsg = encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
+    const customLink = "https://wa.me" + num + "?text=" + customMsg;
     grid.innerHTML += `
       <div class="card">
         <h3>Custom Poster Design</h3>
         <p style="color:#aaa; font-size:0.9em;">Any player, club, car, or design made to order</p>
         <div class="price">From £3.50</div>
-        <a class="btn" href="https://whatsapp.com{num}&text=${customMsg}" target="_blank">Request Custom</a>
+        <a class="btn" href="${customLink}" target="_blank">Request Custom</a>
       </div>
     `;
   </script>
