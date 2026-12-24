@@ -41,8 +41,8 @@
 
   <script>
     const posters = [];
-    for (let i = 1; i <= 15; i++) posters.push({ cat: "Football", code: `FOOTBALL${i}`, file: `FOOTBALL${i}.png` });
-    for (let i = 1; i <= 11; i++) posters.push({ cat: "World Cup", code: `FIFA ${i}`, file: `FIFA (${i}).png` });
+    for (let i = 1; i <= 15; i++) posters.push({ cat: "Football", code: "FOOTBALL" + i, file: "FOOTBALL" + i + ".png" });
+    for (let i = 1; i <= 11; i++) posters.push({ cat: "World Cup", code: "FIFA " + i, file: "FIFA (" + i + ").png" });
     const f1Tracks = [
       ["F1 MONACO", "TRACK_001_MONACO.png"],
       ["F1 SILVERSTONE", "TRACK_002_SILVERSTONE.png"],
@@ -53,42 +53,41 @@
       ["F1 ABU DHABI", "TRACK_007_ABU DHABI.png"]
     ];
     f1Tracks.forEach(t => posters.push({ cat: "F1", code: t[0], file: t[1] }));
-    for (let i = 1; i <= 2; i++) posters.push({ cat: "Boxing", code: `BOXING ${i}`, file: `BOXING_${i}.png` });
-    for (let i = 1; i <= 8; i++) posters.push({ cat: "Cars", code: `CAR${i}`, file: `CAR${i}.png` });
-    for (let i = 1; i <= 10; i++) posters.push({ cat: "Cities", code: `CITY${i}`, file: `CITY${i}.png` });
-    for (let i = 1; i <= 6; i++) posters.push({ cat: "Streetwear", code: `STREET${i}`, file: `STREET${i}.png` });
+    for (let i = 1; i <= 2; i++) posters.push({ cat: "Boxing", code: "BOXING " + i, file: "BOXING_" + i + ".png" });
+    for (let i = 1; i <= 8; i++) posters.push({ cat: "Cars", code: "CAR" + i, file: "CAR" + i + ".png" });
+    for (let i = 1; i <= 10; i++) posters.push({ cat: "Cities", code: "CITY" + i, file: "CITY" + i + ".png" });
+    for (let i = 1; i <= 6; i++) posters.push({ cat: "Streetwear", code: "STREET" + i, file: "STREET" + i + ".png" });
 
     const grid = document.getElementById("poster-grid");
-    const num = "44" + "7405" + "776900";
+    const num = "447405776900";
 
     function render(category) {
       grid.innerHTML = "";
       const list = category === "ALL" ? posters : posters.filter(p => p.cat === category);
 
       list.forEach(p => {
-        const msg = encodeURIComponent(`Yo! Can you put me down for ${p.code} (£3) in the next print batch?`);
-        const waLink = `https://wa.me{num}?text=${msg}`;
-        grid.innerHTML += `
-          <div class="card">
-            <img src="${encodeURI(p.file)}" alt="${p.code}" loading="lazy">
-            <h3>${p.code}</h3>
-            <div class="price">£3.00</div>
-            <a class="btn" href="${waLink}" target="_blank">Order via WhatsApp</a>
-          </div>
-        `;
+        const msg = encodeURIComponent("Yo! Can you put me down for " + p.code + " (£3) in the next print batch?");
+        const waLink = "https://whatsapp.com" + num + "&text=" + msg;
+        grid.innerHTML +=
+          '<div class="card">' +
+            '<img src="' + encodeURI(p.file) + '" alt="' + p.code + '" loading="lazy">' +
+            '<h3>' + p.code + '</h3>' +
+            '<div class="price">£3.00</div>' +
+            '<a class="btn" href="' + waLink + '" target="_blank">Order via WhatsApp</a>' +
+          '</div>';
       });
 
       const customMsg = encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
-      grid.innerHTML += `
-        <div class="card">
-          <div style="padding:30px 10px; background:#252525; border-radius:6px; color:#bbb; font-size:0.95em;">
-            Want a specific player, club, car, or custom idea?
-          </div>
-          <h3>Custom Poster Design</h3>
-          <div class="price">From £3.50</div>
-          <a class="btn" href="https://wa.me{num}?text=${customMsg}" target="_blank">Request Custom</a>
-        </div>
-      `;
+      const customLink = "https://whatsapp.com" + num + "&text=" + customMsg;
+      grid.innerHTML +=
+        '<div class="card">' +
+          '<div style="padding:30px 10px; background:#252525; border-radius:6px; color:#bbb; font-size:0.95em;">' +
+            'Want a specific player, club, car, or custom idea?' +
+          '</div>' +
+          '<h3>Custom Poster Design</h3>' +
+          '<div class="price">From £3.50</div>' +
+          '<a class="btn" href="' + customLink + '" target="_blank">Request Custom</a>' +
+        '</div>';
     }
 
     function filterPosters(category, btn) {
