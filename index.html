@@ -7,7 +7,7 @@
   <style>
     body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 20px; text-align: center; }
     .banner { background: #1e90ff; padding: 10px; border-radius: 8px; font-weight: bold; margin: 15px auto; max-width: 600px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 800px; margin: 20px auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 900px; margin: 20px auto; }
     .card { background: #1e1e1e; padding: 15px; border-radius: 10px; border: 1px solid #333; }
     .card img { width: 100%; border-radius: 6px; background: #2a2a2a; aspect-ratio: 3/4; object-fit: cover; }
     .price { font-size: 1.2em; color: #4ade80; font-weight: bold; margin: 8px 0; }
@@ -20,35 +20,34 @@
   <p>Printed fresh every Monday & Thursday • Local Drop-off</p>
   <div class="banner">Deal: Any 2 Catalogue Posters for £5 (Normally £3 each)</div>
 
-  <div class="grid">
-    <div class="card">
-      <img src="poster1.jpg" alt="Poster 1">
-      <h3>Man Utd Matchday Edition</h3>
-      <div class="price">£3.00</div>
-      <button class="btn" onclick="order('Man Utd Matchday Edition (£3)')">Order via WhatsApp</button>
-    </div>
-
-    <div class="card">
-      <img src="poster2.jpg" alt="Poster 2">
-      <h3>F1 Night Race Edition</h3>
-      <div class="price">£3.00</div>
-      <button class="btn" onclick="order('F1 Night Race Edition (£3)')">Order via WhatsApp</button>
-    </div>
-
-    <div class="card">
-      <img src="custom.jpg" alt="Custom Poster">
-      <h3>Custom Player / Team Design</h3>
-      <div class="price">From £3.50</div>
-      <button class="btn" onclick="order('a Custom A4 Poster')">Request Custom</button>
-    </div>
-  </div>
+  <div class="grid" id="poster-grid"></div>
 
   <script>
-    function order(item) {
-      const num = "44" + "7405" + "776900";
-      const msg = encodeURIComponent("Yo! Can you put me down for " + item + " in the next print batch?");
-      window.open("https://wa.me" + num + "?text=" + msg, "_blank");
+    const grid = document.getElementById("poster-grid");
+    const num = "44" + "7405" + "776900";
+
+    for (let i = 1; i <= 15; i++) {
+      const code = "FOOTBALL" + i;
+      const msg = encodeURIComponent("Yo! Can you put me down for " + code + " (£3) in the next print batch?");
+      grid.innerHTML += `
+        <div class="card">
+          <img src="${code}.png" alt="${code}">
+          <h3>${code}</h3>
+          <div class="price">£3.00</div>
+          <a class="btn" href="https://whatsapp.com{num}&text=${msg}" target="_blank">Order via WhatsApp</a>
+        </div>
+      `;
     }
+
+    const customMsg = encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
+    grid.innerHTML += `
+      <div class="card">
+        <h3>Custom Poster Design</h3>
+        <p style="color:#aaa; font-size:0.9em;">Any player, club, car, or design made to order</p>
+        <div class="price">From £3.50</div>
+        <a class="btn" href="https://whatsapp.com{num}&text=${customMsg}" target="_blank">Request Custom</a>
+      </div>
+    `;
   </script>
 
 </body>
