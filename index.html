@@ -6,50 +6,98 @@
   <title>A4 Poster Catalogue</title>
   <style>
     body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 20px; text-align: center; }
-    .banner { background: #1e90ff; padding: 10px; border-radius: 8px; font-weight: bold; margin: 15px auto; max-width: 600px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; max-width: 900px; margin: 20px auto; }
-    .card { background: #1e1e1e; padding: 15px; border-radius: 10px; border: 1px solid #333; }
+    h1 { margin-bottom: 5px; }
+    .sub { color: #aaa; margin-top: 0; }
+    .banner { background: #1e90ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; margin: 15px auto; max-width: 650px; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 850px; margin: 20px auto; }
+    .tab { background: #222; color: #fff; border: 1px solid #444; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.9em; }
+    .tab.active, .tab:hover { background: #fff; color: #000; border-color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; max-width: 1000px; margin: 20px auto; }
+    .card { background: #1e1e1e; padding: 14px; border-radius: 10px; border: 1px solid #333; display: flex; flex-direction: column; justify-content: space-between; }
     .card img { width: 100%; border-radius: 6px; background: #2a2a2a; aspect-ratio: 3/4; object-fit: cover; }
-    .price { font-size: 1.2em; color: #4ade80; font-weight: bold; margin: 8px 0; }
-    .btn { display: inline-block; background: #25D366; color: #000; padding: 10px 15px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 8px; cursor: pointer; font-size: 1em; }
+    .card h3 { font-size: 1.05em; margin: 12px 0 4px; }
+    .price { font-size: 1.15em; color: #4ade80; font-weight: bold; margin: 6px 0 10px; }
+    .btn { display: inline-block; background: #25D366; color: #000; padding: 10px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.95em; }
   </style>
 </head>
 <body>
 
   <h1>A4 Poster Catalogue</h1>
-  <p>Printed fresh every Monday & Thursday • Local Drop-off</p>
+  <p class="sub">Printed fresh every Monday & Thursday • Local Drop-off</p>
   <div class="banner">Deal: Any 2 Catalogue Posters for £5 (Normally £3 each)</div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" onclick="filterPosters('ALL', this)">All (59)</button>
+    <button class="tab" onclick="filterPosters('Football', this)">Football (15)</button>
+    <button class="tab" onclick="filterPosters('World Cup', this)">World Cup (11)</button>
+    <button class="tab" onclick="filterPosters('F1', this)">F1 (7)</button>
+    <button class="tab" onclick="filterPosters('Boxing', this)">Boxing (2)</button>
+    <button class="tab" onclick="filterPosters('Cars', this)">Cars (8)</button>
+    <button class="tab" onclick="filterPosters('Cities', this)">Cities (10)</button>
+    <button class="tab" onclick="filterPosters('Streetwear', this)">Streetwear (6)</button>
+  </div>
 
   <div class="grid" id="poster-grid"></div>
 
   <script>
+    const posters = [];
+    for (let i = 1; i <= 15; i++) posters.push({ cat: "Football", code: `FOOTBALL${i}`, file: `FOOTBALL${i}.png` });
+    for (let i = 1; i <= 11; i++) posters.push({ cat: "World Cup", code: `FIFA ${i}`, file: `FIFA (${i}).png` });
+    const f1Tracks = [
+      ["F1 MONACO", "TRACK_001_MONACO.png"],
+      ["F1 SILVERSTONE", "TRACK_002_SILVERSTONE.png"],
+      ["F1 SPA", "TRACK_003_SPA.png"],
+      ["F1 SUZUKA", "TRACK_004_SUZUKA.png"],
+      ["F1 MONZA", "TRACK_005_MONZA.png"],
+      ["F1 INTERLAGOS", "TRACK_006_INTERLAGOS.png"],
+      ["F1 ABU DHABI", "TRACK_007_ABU DHABI.png"]
+    ];
+    f1Tracks.forEach(t => posters.push({ cat: "F1", code: t[0], file: t[1] }));
+    for (let i = 1; i <= 2; i++) posters.push({ cat: "Boxing", code: `BOXING ${i}`, file: `BOXING_${i}.png` });
+    for (let i = 1; i <= 8; i++) posters.push({ cat: "Cars", code: `CAR${i}`, file: `CAR${i}.png` });
+    for (let i = 1; i <= 10; i++) posters.push({ cat: "Cities", code: `CITY${i}`, file: `CITY${i}.png` });
+    for (let i = 1; i <= 6; i++) posters.push({ cat: "Streetwear", code: `STREET${i}`, file: `STREET${i}.png` });
+
     const grid = document.getElementById("poster-grid");
     const num = "44" + "7405" + "776900";
 
-    for (let i = 1; i <= 15; i++) {
-      const code = "FOOTBALL" + i;
-      const msg = encodeURIComponent("Yo! Can you put me down for " + code + " (£3) in the next print batch?");
-      const waLink = "https://wa.me" + num + "?text=" + msg;
+    function render(category) {
+      grid.innerHTML = "";
+      const list = category === "ALL" ? posters : posters.filter(p => p.cat === category);
+
+      list.forEach(p => {
+        const msg = encodeURIComponent(`Yo! Can you put me down for ${p.code} (£3) in the next print batch?`);
+        const waLink = `https://wa.me{num}?text=${msg}`;
+        grid.innerHTML += `
+          <div class="card">
+            <img src="${encodeURI(p.file)}" alt="${p.code}" loading="lazy">
+            <h3>${p.code}</h3>
+            <div class="price">£3.00</div>
+            <a class="btn" href="${waLink}" target="_blank">Order via WhatsApp</a>
+          </div>
+        `;
+      });
+
+      const customMsg = encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
       grid.innerHTML += `
         <div class="card">
-          <img src="${code}.png" alt="${code}">
-          <h3>${code}</h3>
-          <div class="price">£3.00</div>
-          <a class="btn" href="${waLink}" target="_blank">Order via WhatsApp</a>
+          <div style="padding:30px 10px; background:#252525; border-radius:6px; color:#bbb; font-size:0.95em;">
+            Want a specific player, club, car, or custom idea?
+          </div>
+          <h3>Custom Poster Design</h3>
+          <div class="price">From £3.50</div>
+          <a class="btn" href="https://wa.me{num}?text=${customMsg}" target="_blank">Request Custom</a>
         </div>
       `;
     }
 
-    const customMsg = encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
-    const customLink = "https://wa.me" + num + "?text=" + customMsg;
-    grid.innerHTML += `
-      <div class="card">
-        <h3>Custom Poster Design</h3>
-        <p style="color:#aaa; font-size:0.9em;">Any player, club, car, or design made to order</p>
-        <div class="price">From £3.50</div>
-        <a class="btn" href="${customLink}" target="_blank">Request Custom</a>
-      </div>
-    `;
+    function filterPosters(category, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      render(category);
+    }
+
+    render("ALL");
   </script>
 
 </body>
