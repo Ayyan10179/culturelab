@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XI STUDIO | Curated A4 Wall Art</title>
+  <title>CULTURELAB | Curated A4 Wall Art</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
@@ -96,13 +96,13 @@
 </head>
 <body>
   <!-- Thin Top Ticker -->
-  <div class="ticker">THE XI STUDIO DROP • <span>ANY 2 POSTERS FOR £5</span> • PRINTED MON &amp; THU</div>
+  <div class="ticker">THE CULTURELAB DROP • <span>ANY 2 POSTERS FOR £5</span> • PRINTED MON &amp; THU</div>
 
   <!-- Sticky Navigation Bar -->
   <header class="topbar">
     <div class="nav-left">
       <button class="icon-btn" onclick="toggleSidebar()">☰ Menu</button>
-      <div class="brand-title" onclick="goHome()">XI STUDIO</div>
+      <div class="brand-title" onclick="goHome()">CULTURELAB</div>
       <nav class="desktop-nav">
         <button onclick="goHome()">Home</button>
         <button onclick="openCategory('ALL')">All Drops</button>
@@ -119,7 +119,7 @@
   <!-- Collapsible Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="side-header">
-      <strong style="letter-spacing:1.5px;">XI STUDIO</strong>
+      <strong style="letter-spacing:1.5px;">CULTURELAB</strong>
       <button class="close-btn" onclick="closeAll()">&times;</button>
     </div>
     <div class="side-section">
@@ -149,7 +149,7 @@
   <main class="page-view active" id="homePage">
     <section class="hero">
       <div>
-        <div class="kicker">THE XI STUDIO COLLECTION</div>
+        <div class="kicker">THE CULTURELAB COLLECTION</div>
         <h1>Build Your Set.<br>Any 2 Posters for £5.</h1>
         <p>Curated A4 wall prints across football, motorsport, streetwear, and cities. Printed fresh every Tuesday &amp; Thursday for local drop-off.</p>
         <button class="btn-gold" onclick="openCategory('ALL')">BROWSE ALL 59 DESIGNS</button>
@@ -194,7 +194,7 @@
       <div class="kicker">PERSONALISED A4 PRINTS</div>
       <h3 style="margin:0 0 10px; font-size:1.3em;">Want a specific player, club, car, or custom idea?</h3>
       <p style="color:var(--muted); line-height:1.6; margin:0 0 18px;">
-        • <strong style="color:#fff;">Template Edit (£3.00):</strong> Swap the player, club, or text on an existing XI Studio layout.<br>
+        • <strong style="color:#fff;">Template Edit (£3.00):</strong> Swap the player, club, or text on an existing CULTURELAB layout.<br>
         • <strong style="color:#fff;">Full Custom Design (From £3.50):</strong> Built from scratch around your exact idea and sent to you for preview before printing.
       </p>
       <a class="btn-gold" id="customPageBtn" href="#">Request Custom via WhatsApp</a>
@@ -228,7 +228,7 @@
   <!-- Basket Modal & Floating Bottom Bar -->
   <div class="modal" id="basketModal">
     <div class="side-header">
-      <strong>Your XI Studio Bag</strong>
+      <strong>Your CULTURELAB Bag</strong>
       <button class="close-btn" onclick="closeAll()">&times;</button>
     </div>
     <div id="basketItems"></div>
@@ -272,7 +272,7 @@
     const base = "https://" + "wa.me/447405776900?text=";
     let basket = [];
 
-    document.getElementById("customPageBtn").href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design for XI Studio.");
+    document.getElementById("customPageBtn").href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design for CULTURELAB.");
 
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("open");
@@ -323,7 +323,7 @@
       showPage("catPage");
       const grid = document.getElementById("catGrid");
       grid.innerHTML = "";
-      document.getElementById("catHeading").textContent = cat === "ALL" ? "All XI Studio Drops (59)" : cat + " Collection";
+      document.getElementById("catHeading").textContent = cat === "ALL" ? "All CULTURELAB Drops (59)" : cat + " Collection";
       const list = cat === "ALL" ? posters : posters.filter(function(p) { return p.cat === cat; });
       list.forEach(function(p) { grid.appendChild(makeCard(p)); });
     }
@@ -457,7 +457,7 @@
       }
 
       const listText = basket.map(function(c) { return "- " + c; }).join("\n");
-      const msg = encodeURIComponent("Yo! Can you put me down for these XI Studio posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
+      const msg = encodeURIComponent("Yo! Can you put me down for these CULTURELAB posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
       document.getElementById("checkoutBtn").href = base + msg;
     }
 
