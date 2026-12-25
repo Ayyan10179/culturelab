@@ -92,6 +92,15 @@
     .remove-btn { background: #252525; color: #ff6b6b; border: none; border-radius: 5px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
     .total-box { background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; margin: 15px 0; }
     .deal-tag { color: var(--gold); font-size: 0.85em; font-weight: 600; margin-top: 5px; }
+        /* Dedicated Product Page (Amazon-Style Split) */
+    .product-layout { display: grid; grid-template-columns: 1fr; gap: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    @media (min-width: 720px) { .product-layout { grid-template-columns: 1fr 1fr; padding: 34px; align-items: center; } }
+    .product-img-box { background: #111; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+    .product-img-box img { width: 100%; max-height: 520px; object-fit: contain; border-radius: 6px; }
+    .product-details h1 { font-size: 1.8em; margin: 6px 0 8px; }
+    .spec-list { list-style: none; padding: 14px 0; margin: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); color: var(--muted); font-size: 0.92em; line-height: 1.8; }
+    .spec-list strong { color: #fff; }
+    .card img, .card h3 { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -224,6 +233,28 @@
       <p>Yes—head to the Custom Studio page to message me your idea. Small tweaks using an existing template are £3, and custom builds from scratch start at £3.50.</p>
     </details>
   </section>
+  <!-- PAGE 5: DEDICATED PRODUCT DETAIL PAGE -->
+  <section class="page-view" id="productPage">
+    <button class="back-btn" onclick="goBackFromProduct()">← Back</button>
+    <div class="product-layout">
+      <div class="product-img-box">
+        <img id="prodImg" src="" alt="Poster Preview">
+      </div>
+      <div class="product-details">
+        <div class="kicker" id="prodCat">COLLECTION</div>
+        <h1 id="prodTitle">POSTER CODE</h1>
+        <div class="price" style="font-size:1.4em; margin:8px 0;">£3.00 <span style="font-size:0.65em; color:var(--muted); font-weight:500;">(or Any 2 for £5)</span></div>
+        <ul class="spec-list">
+          <li><strong>Size:</strong> Standard A4 (210 × 297 mm)</li>
+          <li><strong>Print Schedule:</strong> Fresh every Monday &amp; Thursday</li>
+          <li><strong>Delivery:</strong> Local drop-off at school or football</li>
+          <li><strong>Payment:</strong> Cash or bank transfer on drop-off</li>
+        </ul>
+        <button class="btn-gold" id="prodAddBtn" style="width:100%; margin-bottom:10px;">+ Add to Bag</button>
+        <a class="btn-add" id="prodCustomBtn" style="display:block; text-align:center; text-decoration:none;" href="#">Want a Custom Tweak to This Design?</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Basket Modal & Floating Bottom Bar -->
   <div class="modal" id="basketModal">
@@ -270,7 +301,8 @@
     ];
 
     const base = "https://" + "wa.me/447405776900?text=";
-    let basket = [];
+       let basket = [];
+    let lastPage = "homePage";
 
     document.getElementById("customPageBtn").href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design for XI Studio.");
 
@@ -293,10 +325,65 @@
     }
 
     function goHome() {
+      lastPage = "homePage";
       showPage("homePage");
     }
 
+    function openProduct(p) {
+      showPage("productPage");
+      document.getElementById("prodImg").src = encodeURI(p.file);
+      document.getElementById("prodCat").textContent = p.cat + " Collection";
+      document.getElementById("prodTitle").textContent = p.code;
+      document.getElementById("prodCustomBtn").href = base + encodeURIComponent("Yo! Can I get a custom tweak on " + p.code + "?");
+      const addBtn = document.getElementById("prodAddBtn");
+      addBtn.textContent = "+ Add to Bag";
+      addBtn.onclick = function() {
+        basket.push(p.code);
+        updateBasketUI();
+        addBtn.textContent = "Added to Bag ✓";
+        setTimeout(function() { addBtn.textContent = "+ Add to Bag"; }, 800);
+      };
+    }
+
+    function goBackFromProduct() {
+      showPage(lastPage);
+    }
+
     function makeCard(p) {
+      const card = document.createElement("div");
+      card.className = "card";
+      const img = document.createElement("img");
+      img.src = encodeURI(p.file);
+      img.alt = p.code;
+      img.loading = "lazy";
+      img.onclick = function() { openProduct(p); };
+      const title = document.createElement("h3");
+      title.textContent = p.code;
+      title.onclick = function() { openProduct(p); };
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = "£3.00";
+      const addBtn = document.createElement("button");
+      addBtn.className = "btn-add";
+      addBtn.textContent = "+ Add to Bag";
+      addBtn.onclick = function() { addToBasket(p.code, addBtn); };
+      card.appendChild(img);
+      card.appendChild(title);
+      card.appendChild(price);
+      card.appendChild(addBtn);
+      return card;
+    }
+
+    function openCategory(cat) {
+      lastPage = "catPage";
+      showPage("catPage");
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = "";
+      document.getElementById("catHeading").textContent = cat === "ALL" ? "All XI Studio Drops (59)" : cat + " Collection";
+      const list = cat === "ALL" ? posters : posters.filter(function(p) { return p.cat === cat; });
+      list.forEach(function(p) { grid.appendChild(makeCard(p)); });
+    }
+ {
       const card = document.createElement("div");
       card.className = "card";
       const img = document.createElement("img");
