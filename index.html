@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CULTURELAB | Curated A4 Wall Art</title>
+  <title>CULTURELAB | Curated A4 Posters</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
@@ -288,7 +288,8 @@
       "FOOTBALL1": "BEST SELLER",
       "CITY7": "MOST HYPED",
       "FOOTBALL3": "POPULAR",
-      "CAR1": "NEW DROP"
+      "CAR1": "NEW DROP",
+      "FIFA 11": "EDITOR'S PICK"
     };
 
     const TITLES = {
@@ -538,7 +539,7 @@
         aGrid.appendChild(card);
       });
       const fGrid = document.getElementById("featuredGrid");
-      ["FOOTBALL1", "CITY7", "FOOTBALL3", "CAR1"].forEach(function(code) {
+      ["FIFA 11", "CITY7", "FOOTBALL3", "CAR1"].forEach(function(code) {
         const item = posters.find(function(p) { return p.code === code; });
         if (item) fGrid.appendChild(makeCard(item));
       });
