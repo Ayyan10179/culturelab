@@ -12,17 +12,15 @@
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0 0 90px; }
     h1, h2, h3, .brand-title, .btn-gold { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    /* Thin BASED-Style Top Ticker */
+    /* Top Ticker & Sticky Header */
     .ticker { background: #161616; color: #d4d4d4; font-size: 0.72em; letter-spacing: 1.8px; text-transform: uppercase; padding: 8px 12px; text-align: center; border-bottom: 1px solid var(--border); font-weight: 600; }
     .ticker span { color: var(--gold); }
-
-    /* Sticky Header */
     .topbar { display: flex; align-items: center; justify-content: space-between; background: rgba(11,11,11,0.95); backdrop-filter: blur(8px); padding: 14px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 90; }
     .nav-left { display: flex; align-items: center; gap: 18px; }
     .brand-title { font-size: 1.25em; font-weight: 800; margin: 0; letter-spacing: 3px; color: #fff; cursor: pointer; }
     .desktop-nav { display: none; gap: 18px; }
     .desktop-nav button { background: none; border: none; color: var(--muted); font-size: 0.9em; font-weight: 500; cursor: pointer; padding: 4px 0; }
-    .desktop-nav button:hover, .desktop-nav button.active-link { color: #fff; border-bottom: 1px solid var(--gold); }
+    .desktop-nav button:hover { color: #fff; border-bottom: 1px solid var(--gold); }
     @media (min-width: 720px) { .desktop-nav { display: flex; } }
     .icon-btn { background: var(--surface); color: #fff; border: 1px solid var(--border); padding: 8px 13px; border-radius: 6px; font-size: 0.88em; font-weight: 600; cursor: pointer; }
     .icon-btn:hover { border-color: var(--gold); }
@@ -41,11 +39,9 @@
     .side-link { display: block; width: 100%; text-align: left; background: transparent; color: #ddd; border: none; padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 0.92em; margin-bottom: 3px; }
     .side-link:hover { background: #222; color: var(--gold); }
 
-    /* Page Views */
+    /* Pages & Hero */
     .page-view { display: none; max-width: 1080px; margin: 0 auto; padding: 24px 20px; }
     .page-view.active { display: block; }
-
-    /* BASED-Inspired Hero Section */
     .hero { background: linear-gradient(135deg, #171717 0%, #0e0e0e 100%); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin-bottom: 36px; }
     @media (min-width: 760px) { .hero { grid-template-columns: 1.15fr 0.85fr; padding: 48px 42px; } }
     .kicker { color: var(--gold); font-size: 0.75em; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
@@ -56,7 +52,7 @@
     .hero-showcase { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .hero-showcase img { width: 100%; border-radius: 8px; border: 1px solid #2e2e2e; aspect-ratio: 3/4; object-fit: cover; }
 
-    /* Section Headings & Category Area Cards */
+    /* Sections & Cards with Gold Badges */
     .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .sec-head h2 { font-size: 1.25em; margin: 0; letter-spacing: 0.5px; }
     .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 36px; }
@@ -65,25 +61,23 @@
     .area-card img { width: 58px; height: 76px; border-radius: 6px; object-fit: cover; background: #222; }
     .area-info h3 { margin: 0 0 4px; font-size: 1em; }
     .area-info span { color: var(--gold); font-size: 0.82em; font-weight: 600; }
-
-    /* Catalogue Grid & Cards */
     .back-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 7px 13px; border-radius: 6px; cursor: pointer; font-size: 0.85em; margin-bottom: 18px; }
     .back-btn:hover { color: #fff; border-color: var(--gold); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-    .card { background: var(--card); padding: 14px; border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .card { position: relative; background: var(--card); padding: 14px; border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .badge { position: absolute; top: 22px; left: 22px; background: var(--gold); color: #0b0b0b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.68em; font-weight: 800; letter-spacing: 1px; padding: 4px 8px; border-radius: 4px; text-transform: uppercase; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.65); }
     .card img { width: 100%; border-radius: 6px; background: #222; aspect-ratio: 3/4; object-fit: cover; }
-    .card h3 { font-size: 0.98em; margin: 12px 0 4px; letter-spacing: 0.5px; }
+    .card h3 { font-size: 0.98em; margin: 12px 0 2px; letter-spacing: 0.4px; }
+    .code-sub { font-size: 0.75em; color: var(--muted); letter-spacing: 1px; margin-bottom: 4px; }
     .price { font-size: 1.05em; color: var(--gold); font-weight: 700; margin: 4px 0 12px; }
     .btn-add { width: 100%; background: transparent; color: #fff; border: 1px solid #444; padding: 10px; border-radius: 6px; font-weight: 600; font-size: 0.88em; cursor: pointer; }
     .btn-add:hover { border-color: var(--gold); color: var(--gold); }
 
-    /* Custom & FAQ Cards */
+    /* Custom, FAQs & Bag Modal */
     .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 16px; }
     details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
     summary { font-weight: 600; cursor: pointer; color: #fff; }
     details p { color: var(--muted); margin: 10px 0 0; line-height: 1.5; font-size: 0.92em; }
-
-    /* Floating Basket & Modal */
     .basket-bar { display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 520px; background: var(--gold); color: #0b0b0b; padding: 13px 18px; border-radius: 8px; font-weight: 700; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.75); z-index: 95; cursor: pointer; }
     .basket-bar.show { display: flex; }
     .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; z-index: 105; max-height: 85vh; overflow-y: auto; }
@@ -95,10 +89,8 @@
   </style>
 </head>
 <body>
-  <!-- Thin Top Ticker -->
   <div class="ticker">THE CULTURELAB DROP • <span>ANY 2 POSTERS FOR £5</span> • PRINTED MON &amp; THU</div>
 
-  <!-- Sticky Navigation Bar -->
   <header class="topbar">
     <div class="nav-left">
       <button class="icon-btn" onclick="toggleSidebar()">☰ Menu</button>
@@ -113,10 +105,8 @@
     <button class="icon-btn" onclick="openBasket()">Bag (<span id="top-count">0</span>)</button>
   </header>
 
-  <!-- Dark Backdrop -->
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- Collapsible Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="side-header">
       <strong style="letter-spacing:1.5px;">CULTURELAB</strong>
@@ -124,7 +114,7 @@
     </div>
     <div class="side-section">
       <div class="side-label">Search Catalogue</div>
-      <input type="text" id="searchInput" class="search-box" placeholder="Search code or category..." onkeyup="handleSearch()">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search title, code, or sport..." onkeyup="handleSearch()">
     </div>
     <div class="side-section">
       <div class="side-label">Pages</div>
@@ -145,18 +135,17 @@
     </div>
   </aside>
 
-  <!-- PAGE 1: DEDICATED HOMEPAGE -->
   <main class="page-view active" id="homePage">
     <section class="hero">
       <div>
         <div class="kicker">THE CULTURELAB COLLECTION</div>
         <h1>Build Your Set.<br>Any 2 Posters for £5.</h1>
-        <p>Curated A4 wall prints across football, motorsport, streetwear, and cities. Printed fresh every Tuesday &amp; Thursday for local drop-off.</p>
+        <p>Curated A4 wall prints across football, motorsport, streetwear, and cities. Printed fresh every Monday &amp; Thursday for local drop-off.</p>
         <button class="btn-gold" onclick="openCategory('ALL')">BROWSE ALL 59 DESIGNS</button>
       </div>
       <div class="hero-showcase">
-        <img src="STREET2.png" alt="Featured Streetwear Print">
-        <img src="CAR2.png" alt="Featured Car Print">
+        <img src="FOOTBALL1.png" alt="Featured Print 1">
+        <img src="FOOTBALL3.png" alt="Featured Print 2">
       </div>
     </section>
 
@@ -173,17 +162,15 @@
     <div class="grid" id="featuredGrid"></div>
   </main>
 
-  <!-- PAGE 2: COLLECTION / CATALOGUE PAGE -->
   <section class="page-view" id="catPage">
     <button class="back-btn" onclick="goHome()">← Back to Home</button>
     <div class="sec-head">
       <h2 id="catHeading">All Posters</h2>
-      <span id="catSub" style="color:var(--gold); font-size:0.85em; font-weight:600;">£3 Each • 2 for £5</span>
+      <span style="color:var(--gold); font-size:0.85em; font-weight:600;">£3 Each • 2 for £5</span>
     </div>
     <div class="grid" id="catGrid"></div>
   </section>
 
-  <!-- PAGE 3: CUSTOM STUDIO PAGE -->
   <section class="page-view" id="customPage">
     <button class="back-btn" onclick="goHome()">← Back to Home</button>
     <div class="sec-head">
@@ -201,31 +188,14 @@
     </div>
   </section>
 
-  <!-- PAGE 4: FAQs & DROP-OFF INFO PAGE -->
   <section class="page-view" id="faqPage">
     <button class="back-btn" onclick="goHome()">← Back to Home</button>
     <div class="sec-head">
       <h2>FAQs &amp; Print Schedule</h2>
     </div>
-    <details open>
-      <summary>What size &amp; pricing do you offer?</summary>
-      <p>All posters are crisp A4 size. Catalogue prints are £3 each, or grab any 2 catalogue posters for £5.</p>
-    </details>
-    <details>
-      <summary>When are orders printed and delivered?</summary>
-      <p>Orders are printed every Monday &amp; Thursday and handed over locally at school or football.</p>
-    </details>
-    <details>
-      <summary>How does payment work?</summary>
-      <p>Build your bag on the site and send your order via WhatsApp to lock in your spot for the next print batch. Pay via cash or bank transfer on drop-off.</p>
-    </details>
-    <details>
-      <summary>Can I request a custom poster?</summary>
-      <p>Yes—head to the Custom Studio page to message me your idea. Small tweaks using an existing template are £3, and custom builds from scratch start at £3.50.</p>
-    </details>
+    <div id="faqList"></div>
   </section>
 
-  <!-- Basket Modal & Floating Bottom Bar -->
   <div class="modal" id="basketModal">
     <div class="side-header">
       <strong>Your CULTURELAB Bag</strong>
@@ -241,6 +211,33 @@
     <span id="barTotal">View Bag • £3.00 →</span>
   </div>
   <script>
+    // ========================================================
+    // CULTURELAB CONTROL PANEL (Edit Badges, Titles & FAQs here)
+    // ========================================================
+    const BADGES = {
+      "FOOTBALL1": "BEST SELLER",
+      "FOOTBALL2": "BEST SELLER",
+      "FOOTBALL3": "POPULAR",
+      "CAR1": "NEW DROP"
+    };
+
+    const TITLES = {
+      "FOOTBALL1": "THE ICON EDITION",
+      "FOOTBALL2": "MATCHDAY LEGACY",
+      "FOOTBALL3": "CHAMPS EDITION",
+      "CAR1": "MIDNIGHT GT3"
+    };
+
+    const FAQS = [
+      { q: "What size & pricing do you offer?", a: "All posters are crisp A4 size. Catalogue prints are £3 each, or grab any 2 catalogue posters for £5." },
+      { q: "When are orders printed and delivered?", a: "Orders are printed fresh every Monday & Thursday and handed over locally at school or football." },
+      { q: "How does payment work?", a: "Build your bag on the site and send your order via WhatsApp to lock in your spot for the next print batch. Pay via cash or bank transfer on drop-off." },
+      { q: "Can I request a custom poster?", a: "Yes—head to the Custom Studio page to message me your idea. Small tweaks using an existing template are £3, and custom builds from scratch start at £3.50." }
+    ];
+
+    // ========================================================
+    // SITE ENGINE
+    // ========================================================
     const posters = [];
     for (let i = 1; i <= 15; i++) posters.push({ cat: "Football", code: "FOOTBALL" + i, file: "FOOTBALL" + i + ".png" });
     for (let i = 1; i <= 11; i++) posters.push({ cat: "World Cup", code: "FIFA " + i, file: "FIFA (" + i + ").png" });
@@ -271,8 +268,25 @@
 
     const base = "https://" + "wa.me/447405776900?text=";
     let basket = [];
-
     document.getElementById("customPageBtn").href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design for CULTURELAB.");
+
+    function getDisplayTitle(code) { return TITLES[code] || code; }
+
+    function buildFAQs() {
+      const box = document.getElementById("faqList");
+      box.innerHTML = "";
+      FAQS.forEach(function(item, idx) {
+        const det = document.createElement("details");
+        if (idx === 0) det.open = true;
+        const sum = document.createElement("summary");
+        sum.textContent = item.q;
+        const p = document.createElement("p");
+        p.textContent = item.a;
+        det.appendChild(sum);
+        det.appendChild(p);
+        box.appendChild(det);
+      });
+    }
 
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("open");
@@ -292,19 +306,30 @@
       window.scrollTo(0, 0);
     }
 
-    function goHome() {
-      showPage("homePage");
-    }
-
+    function goHome() { showPage("homePage"); }
     function makeCard(p) {
       const card = document.createElement("div");
       card.className = "card";
+      if (BADGES[p.code]) {
+        const b = document.createElement("span");
+        b.className = "badge";
+        b.textContent = BADGES[p.code];
+        card.appendChild(b);
+      }
       const img = document.createElement("img");
       img.src = encodeURI(p.file);
-      img.alt = p.code;
+      img.alt = getDisplayTitle(p.code);
       img.loading = "lazy";
       const title = document.createElement("h3");
-      title.textContent = p.code;
+      title.textContent = getDisplayTitle(p.code);
+      card.appendChild(img);
+      card.appendChild(title);
+      if (TITLES[p.code]) {
+        const sub = document.createElement("div");
+        sub.className = "code-sub";
+        sub.textContent = "#" + p.code;
+        card.appendChild(sub);
+      }
       const price = document.createElement("div");
       price.className = "price";
       price.textContent = "£3.00";
@@ -312,8 +337,6 @@
       addBtn.className = "btn-add";
       addBtn.textContent = "+ Add to Bag";
       addBtn.onclick = function() { addToBasket(p.code, addBtn); };
-      card.appendChild(img);
-      card.appendChild(title);
       card.appendChild(price);
       card.appendChild(addBtn);
       return card;
@@ -337,7 +360,8 @@
       grid.innerHTML = "";
       document.getElementById("catHeading").textContent = "Search Results: \"" + q + "\"";
       const matches = posters.filter(function(p) {
-        return p.code.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        const realTitle = getDisplayTitle(p.code).toLowerCase();
+        return realTitle.includes(q) || p.code.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
       });
       matches.forEach(function(p) { grid.appendChild(makeCard(p)); });
     }
@@ -363,17 +387,14 @@
         card.appendChild(info);
         aGrid.appendChild(card);
       });
-
       const fGrid = document.getElementById("featuredGrid");
-      ["FOOTBALL1", "CITY10", "FIFA (11)", "CAR1"].forEach(function(code) {
+      ["FOOTBALL1", "FOOTBALL2", "FOOTBALL3", "CAR1"].forEach(function(code) {
         const item = posters.find(function(p) { return p.code === code; });
         if (item) fGrid.appendChild(makeCard(item));
       });
     }
 
-    function calcPrice(count) {
-      return (Math.floor(count / 2) * 5) + ((count % 2) * 3);
-    }
+    function calcPrice(count) { return (Math.floor(count / 2) * 5) + ((count % 2) * 3); }
 
     function addToBasket(code, btn) {
       basket.push(code);
@@ -423,7 +444,7 @@
         const row = document.createElement("div");
         row.className = "basket-item";
         const label = document.createElement("span");
-        label.textContent = code;
+        label.textContent = getDisplayTitle(code) + " (" + code + ")";
         const rmBtn = document.createElement("button");
         rmBtn.className = "remove-btn";
         rmBtn.textContent = "Remove";
@@ -432,18 +453,15 @@
         row.appendChild(rmBtn);
         itemsDiv.appendChild(row);
       });
-
       const count = basket.length;
       const total = calcPrice(count);
       const saved = (count * 3) - total;
       const totalBox = document.getElementById("totalBox");
       totalBox.innerHTML = "";
-
       const mainLine = document.createElement("div");
       mainLine.style.fontWeight = "700";
       mainLine.textContent = "Total (" + count + (count === 1 ? " poster" : " posters") + "): £" + total.toFixed(2);
       totalBox.appendChild(mainLine);
-
       if (saved > 0) {
         const dealLine = document.createElement("div");
         dealLine.className = "deal-tag";
@@ -455,12 +473,12 @@
         tipLine.textContent = "Tip: Add 1 more poster to get both for £5!";
         totalBox.appendChild(tipLine);
       }
-
-      const listText = basket.map(function(c) { return "- " + c; }).join("\n");
+      const listText = basket.map(function(c) { return "- " + getDisplayTitle(c) + " [" + c + "]"; }).join("\n");
       const msg = encodeURIComponent("Yo! Can you put me down for these CULTURELAB posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
       document.getElementById("checkoutBtn").href = base + msg;
     }
 
+    buildFAQs();
     buildHome();
   </script>
 </body>
