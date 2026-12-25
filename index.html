@@ -3,120 +3,242 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XI Studio | Custom A4 Posters</title>
+  <title>XI STUDIO | Curated A4 Wall Art</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    :root { --bg: #0b0b0b; --surface: #141414; --card: #191919; --border: #282828; --gold: #c8a951; --gold-hover: #d9bc66; --text: #f5f5f5; --muted: #999999; }
     * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 0 0 85px; text-align: center; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; background: #181818; padding: 12px 18px; border-bottom: 1px solid #2a2a2a; position: sticky; top: 0; z-index: 90; }
-    .menu-btn { background: #262626; color: #fff; border: 1px solid #444; padding: 8px 14px; border-radius: 8px; font-size: 0.95em; font-weight: bold; cursor: pointer; }
-    .menu-btn:hover { background: #333; }
-    .brand-title { font-size: 1.2em; font-weight: bold; margin: 0; letter-spacing: 1px; }
-    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 99; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0 0 90px; }
+    h1, h2, h3, .brand-title, .btn-gold { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Thin BASED-Style Top Ticker */
+    .ticker { background: #161616; color: #d4d4d4; font-size: 0.72em; letter-spacing: 1.8px; text-transform: uppercase; padding: 8px 12px; text-align: center; border-bottom: 1px solid var(--border); font-weight: 600; }
+    .ticker span { color: var(--gold); }
+
+    /* Sticky Header */
+    .topbar { display: flex; align-items: center; justify-content: space-between; background: rgba(11,11,11,0.95); backdrop-filter: blur(8px); padding: 14px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 90; }
+    .nav-left { display: flex; align-items: center; gap: 18px; }
+    .brand-title { font-size: 1.25em; font-weight: 800; margin: 0; letter-spacing: 3px; color: #fff; cursor: pointer; }
+    .desktop-nav { display: none; gap: 18px; }
+    .desktop-nav button { background: none; border: none; color: var(--muted); font-size: 0.9em; font-weight: 500; cursor: pointer; padding: 4px 0; }
+    .desktop-nav button:hover, .desktop-nav button.active-link { color: #fff; border-bottom: 1px solid var(--gold); }
+    @media (min-width: 720px) { .desktop-nav { display: flex; } }
+    .icon-btn { background: var(--surface); color: #fff; border: 1px solid var(--border); padding: 8px 13px; border-radius: 6px; font-size: 0.88em; font-weight: 600; cursor: pointer; }
+    .icon-btn:hover { border-color: var(--gold); }
+
+    /* Collapsible Sidebar */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99; }
     .overlay.open { display: block; }
-    .sidebar { position: fixed; top: 0; left: -300px; width: 285px; height: 100%; background: #181818; border-right: 1px solid #333; z-index: 100; transition: left 0.25s ease; padding: 18px; text-align: left; overflow-y: auto; }
+    .sidebar { position: fixed; top: 0; left: -310px; width: 290px; height: 100%; background: var(--surface); border-right: 1px solid var(--border); z-index: 100; transition: left 0.25s ease; padding: 20px; overflow-y: auto; }
     .sidebar.open { left: 0; }
-    .side-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2c2c2c; padding-bottom: 12px; margin-bottom: 16px; }
-    .close-btn { background: none; border: none; color: #aaa; font-size: 1.5em; cursor: pointer; }
+    .side-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5em; cursor: pointer; }
     .side-section { margin-bottom: 22px; }
-    .side-label { font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 8px; font-weight: bold; }
-    .search-box { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; font-size: 0.95em; }
-    .search-box:focus { outline: none; border-color: #1e90ff; }
-    .cat-btn { display: block; width: 100%; text-align: left; background: transparent; color: #ddd; border: none; padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: 0.95em; margin-bottom: 4px; }
-    .cat-btn:hover, .cat-btn.active { background: #2b2b2b; color: #fff; font-weight: bold; }
-    details { background: #222; border: 1px solid #333; border-radius: 6px; padding: 9px 11px; margin-bottom: 8px; font-size: 0.88em; }
-    summary { font-weight: bold; cursor: pointer; color: #fff; }
-    details p { color: #bbb; margin: 8px 0 0; line-height: 1.4; }
-    .main { padding: 20px; }
-    .sub { color: #aaa; margin: 4px 0 14px; font-size: 0.95em; }
-    .banner { background: #1e90ff; padding: 10px 15px; border-radius: 8px; font-weight: bold; margin: 0 auto 20px; max-width: 650px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto; }
-    .card { background: #1e1e1e; padding: 14px; border-radius: 10px; border: 1px solid #333; display: flex; flex-direction: column; justify-content: space-between; }
-    .card img { width: 100%; border-radius: 6px; background: #2a2a2a; aspect-ratio: 3/4; object-fit: cover; }
-    .custom-box { padding: 35px 12px; background: #252525; border-radius: 6px; color: #bbb; font-size: 0.95em; }
-    .card h3 { font-size: 1.05em; margin: 12px 0 4px; }
-    .price { font-size: 1.15em; color: #4ade80; font-weight: bold; margin: 6px 0 10px; }
-    .btn { display: inline-block; width: 100%; background: #25D366; color: #000; padding: 10px 14px; border-radius: 6px; border: none; text-decoration: none; font-weight: bold; font-size: 0.95em; cursor: pointer; text-align: center; }
-    .btn-add { background: #fff; color: #000; }
-    .basket-bar { display: none; position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 520px; background: #25D366; color: #000; padding: 12px 18px; border-radius: 12px; font-weight: bold; justify-content: space-between; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.6); z-index: 95; cursor: pointer; }
+    .side-label { font-size: 0.72em; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 10px; font-weight: 700; }
+    .search-box { width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: #fff; font-size: 0.9em; }
+    .search-box:focus { outline: none; border-color: var(--gold); }
+    .side-link { display: block; width: 100%; text-align: left; background: transparent; color: #ddd; border: none; padding: 9px 10px; border-radius: 6px; cursor: pointer; font-size: 0.92em; margin-bottom: 3px; }
+    .side-link:hover { background: #222; color: var(--gold); }
+
+    /* Page Views */
+    .page-view { display: none; max-width: 1080px; margin: 0 auto; padding: 24px 20px; }
+    .page-view.active { display: block; }
+
+    /* BASED-Inspired Hero Section */
+    .hero { background: linear-gradient(135deg, #171717 0%, #0e0e0e 100%); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin-bottom: 36px; }
+    @media (min-width: 760px) { .hero { grid-template-columns: 1.15fr 0.85fr; padding: 48px 42px; } }
+    .kicker { color: var(--gold); font-size: 0.75em; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+    .hero h1 { font-size: 2.1em; line-height: 1.15; margin: 0 0 14px; font-weight: 800; }
+    .hero p { color: var(--muted); font-size: 0.98em; line-height: 1.55; margin: 0 0 24px; max-width: 440px; }
+    .btn-gold { display: inline-block; background: var(--gold); color: #0b0b0b; padding: 13px 26px; border-radius: 4px; border: none; font-weight: 700; font-size: 0.88em; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .hero-showcase { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .hero-showcase img { width: 100%; border-radius: 8px; border: 1px solid #2e2e2e; aspect-ratio: 3/4; object-fit: cover; }
+
+    /* Section Headings & Category Area Cards */
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .sec-head h2 { font-size: 1.25em; margin: 0; letter-spacing: 0.5px; }
+    .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 36px; }
+    .area-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: border-color 0.2s; }
+    .area-card:hover { border-color: var(--gold); }
+    .area-card img { width: 58px; height: 76px; border-radius: 6px; object-fit: cover; background: #222; }
+    .area-info h3 { margin: 0 0 4px; font-size: 1em; }
+    .area-info span { color: var(--gold); font-size: 0.82em; font-weight: 600; }
+
+    /* Catalogue Grid & Cards */
+    .back-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 7px 13px; border-radius: 6px; cursor: pointer; font-size: 0.85em; margin-bottom: 18px; }
+    .back-btn:hover { color: #fff; border-color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .card { background: var(--card); padding: 14px; border-radius: 10px; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .card img { width: 100%; border-radius: 6px; background: #222; aspect-ratio: 3/4; object-fit: cover; }
+    .card h3 { font-size: 0.98em; margin: 12px 0 4px; letter-spacing: 0.5px; }
+    .price { font-size: 1.05em; color: var(--gold); font-weight: 700; margin: 4px 0 12px; }
+    .btn-add { width: 100%; background: transparent; color: #fff; border: 1px solid #444; padding: 10px; border-radius: 6px; font-weight: 600; font-size: 0.88em; cursor: pointer; }
+    .btn-add:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Custom & FAQ Cards */
+    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 16px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { font-weight: 600; cursor: pointer; color: #fff; }
+    details p { color: var(--muted); margin: 10px 0 0; line-height: 1.5; font-size: 0.92em; }
+
+    /* Floating Basket & Modal */
+    .basket-bar { display: none; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 520px; background: var(--gold); color: #0b0b0b; padding: 13px 18px; border-radius: 8px; font-weight: 700; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.75); z-index: 95; cursor: pointer; }
     .basket-bar.show { display: flex; }
-    .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92%; max-width: 420px; background: #1c1c1c; border: 1px solid #3a3a3a; border-radius: 14px; padding: 20px; z-index: 105; text-align: left; max-height: 85vh; overflow-y: auto; }
+    .modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; z-index: 105; max-height: 85vh; overflow-y: auto; }
     .modal.open { display: block; }
-    .basket-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #2e2e2e; }
-    .remove-btn { background: #333; color: #ff6b6b; border: none; border-radius: 6px; padding: 5px 10px; font-weight: bold; cursor: pointer; }
-    .total-box { background: #252525; padding: 12px; border-radius: 8px; margin: 15px 0; }
-    .total-main { font-weight: bold; font-size: 1.05em; }
-    .deal-tag { color: #4ade80; font-size: 0.88em; font-weight: bold; margin-top: 5px; }
+    .basket-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.95em; }
+    .remove-btn { background: #252525; color: #ff6b6b; border: none; border-radius: 5px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
+    .total-box { background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 8px; margin: 15px 0; }
+    .deal-tag { color: var(--gold); font-size: 0.85em; font-weight: 600; margin-top: 5px; }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu & Search</button>
-    <h1 class="brand-title">XI STUDIO</h1>
-    <button class="menu-btn" onclick="openBasket()">🛒 <span id="top-count">0</span></button>
-  </div>
+  <!-- Thin Top Ticker -->
+  <div class="ticker">THE XI STUDIO DROP • <span>ANY 2 POSTERS FOR £5</span> • PRINTED MON &amp; THU</div>
 
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="nav-left">
+      <button class="icon-btn" onclick="toggleSidebar()">☰ Menu</button>
+      <div class="brand-title" onclick="goHome()">XI STUDIO</div>
+      <nav class="desktop-nav">
+        <button onclick="goHome()">Home</button>
+        <button onclick="openCategory('ALL')">All Drops</button>
+        <button onclick="showPage('customPage')">Custom Studio</button>
+        <button onclick="showPage('faqPage')">FAQs</button>
+      </nav>
+    </div>
+    <button class="icon-btn" onclick="openBasket()">Bag (<span id="top-count">0</span>)</button>
+  </header>
+
+  <!-- Dark Backdrop -->
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
+  <!-- Collapsible Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="side-header">
-      <strong>XI Studio Menu</strong>
+      <strong style="letter-spacing:1.5px;">XI STUDIO</strong>
       <button class="close-btn" onclick="closeAll()">&times;</button>
     </div>
     <div class="side-section">
-      <div class="side-label">Search Posters</div>
-      <input type="text" id="searchInput" class="search-box" placeholder="Type code or category..." onkeyup="render()">
+      <div class="side-label">Search Catalogue</div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search code or category..." onkeyup="handleSearch()">
     </div>
     <div class="side-section">
-      <div class="side-label">Categories</div>
-      <button class="cat-btn active" onclick="selectCat('ALL', this)">All Posters (59)</button>
-      <button class="cat-btn" onclick="selectCat('Football', this)">Football (15)</button>
-      <button class="cat-btn" onclick="selectCat('World Cup', this)">World Cup (11)</button>
-      <button class="cat-btn" onclick="selectCat('F1', this)">F1 (7)</button>
-      <button class="cat-btn" onclick="selectCat('Boxing', this)">Boxing (2)</button>
-      <button class="cat-btn" onclick="selectCat('Cars', this)">Cars (8)</button>
-      <button class="cat-btn" onclick="selectCat('Cities', this)">Cities (10)</button>
-      <button class="cat-btn" onclick="selectCat('Streetwear', this)">Streetwear (6)</button>
+      <div class="side-label">Pages</div>
+      <button class="side-link" onclick="goHome()">Home</button>
+      <button class="side-link" onclick="openCategory('ALL')">All Posters (59)</button>
+      <button class="side-link" onclick="showPage('customPage')">Custom Studio (From £3.50)</button>
+      <button class="side-link" onclick="showPage('faqPage')">FAQs &amp; Info</button>
     </div>
     <div class="side-section">
-      <div class="side-label">FAQs</div>
-      <details>
-        <summary>What size & price are they?</summary>
-        <p>All posters are crisp A4 size. £3 each, or grab any 2 catalogue posters for £5.</p>
-      </details>
-      <details>
-        <summary>When do I get my poster?</summary>
-        <p>Orders are printed fresh every Monday & Thursday and dropped off locally at school or football.</p>
-      </details>
-      <details>
-        <summary>How do I pay?</summary>
-        <p>Send your basket via WhatsApp to confirm your spot in the next print batch, then pay via cash or bank transfer on drop-off.</p>
-      </details>
-      <details>
-        <summary>Can I request a custom poster?</summary>
-        <p>Yes! Small tweaks to existing styles are £3, and full custom designs start from £3.50.</p>
-      </details>
+      <div class="side-label">Collections</div>
+      <button class="side-link" onclick="openCategory('Football')">Football (15)</button>
+      <button class="side-link" onclick="openCategory('World Cup')">World Cup (11)</button>
+      <button class="side-link" onclick="openCategory('F1')">F1 Circuits (7)</button>
+      <button class="side-link" onclick="openCategory('Boxing')">Boxing (2)</button>
+      <button class="side-link" onclick="openCategory('Cars')">Cars (8)</button>
+      <button class="side-link" onclick="openCategory('Cities')">Cities (10)</button>
+      <button class="side-link" onclick="openCategory('Streetwear')">Streetwear (6)</button>
     </div>
   </aside>
 
+  <!-- PAGE 1: DEDICATED HOMEPAGE -->
+  <main class="page-view active" id="homePage">
+    <section class="hero">
+      <div>
+        <div class="kicker">THE XI STUDIO COLLECTION</div>
+        <h1>Build Your Set.<br>Any 2 Posters for £5.</h1>
+        <p>Curated A4 wall prints across football, motorsport, streetwear, and cities. Printed fresh every Monday &amp; Thursday for local drop-off.</p>
+        <button class="btn-gold" onclick="openCategory('ALL')">BROWSE ALL 59 DESIGNS</button>
+      </div>
+      <div class="hero-showcase">
+        <img src="FOOTBALL1.png" alt="Featured Football Print">
+        <img src="FOOTBALL3.png" alt="Featured Legacy Print">
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2>Shop By Area</h2>
+      <span style="color:var(--muted); font-size:0.85em;">7 Collections</span>
+    </div>
+    <div class="area-grid" id="areaGrid"></div>
+
+    <div class="sec-head">
+      <h2>Featured Drops</h2>
+      <button class="icon-btn" onclick="openCategory('ALL')">View All →</button>
+    </div>
+    <div class="grid" id="featuredGrid"></div>
+  </main>
+
+  <!-- PAGE 2: COLLECTION / CATALOGUE PAGE -->
+  <section class="page-view" id="catPage">
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+    <div class="sec-head">
+      <h2 id="catHeading">All Posters</h2>
+      <span id="catSub" style="color:var(--gold); font-size:0.85em; font-weight:600;">£3 Each • 2 for £5</span>
+    </div>
+    <div class="grid" id="catGrid"></div>
+  </section>
+
+  <!-- PAGE 3: CUSTOM STUDIO PAGE -->
+  <section class="page-view" id="customPage">
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+    <div class="sec-head">
+      <h2>Custom Studio</h2>
+      <span style="color:var(--gold); font-size:0.85em; font-weight:600;">Made To Order</span>
+    </div>
+    <div class="info-box">
+      <div class="kicker">PERSONALISED A4 PRINTS</div>
+      <h3 style="margin:0 0 10px; font-size:1.3em;">Want a specific player, club, car, or custom idea?</h3>
+      <p style="color:var(--muted); line-height:1.6; margin:0 0 18px;">
+        • <strong style="color:#fff;">Template Edit (£3.00):</strong> Swap the player, club, or text on an existing XI Studio layout.<br>
+        • <strong style="color:#fff;">Full Custom Design (From £3.50):</strong> Built from scratch around your exact idea and sent to you for preview before printing.
+      </p>
+      <a class="btn-gold" id="customPageBtn" href="#">Request Custom via WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- PAGE 4: FAQs & DROP-OFF INFO PAGE -->
+  <section class="page-view" id="faqPage">
+    <button class="back-btn" onclick="goHome()">← Back to Home</button>
+    <div class="sec-head">
+      <h2>FAQs &amp; Print Schedule</h2>
+    </div>
+    <details open>
+      <summary>What size &amp; pricing do you offer?</summary>
+      <p>All posters are crisp A4 size. Catalogue prints are £3 each, or grab any 2 catalogue posters for £5.</p>
+    </details>
+    <details>
+      <summary>When are orders printed and delivered?</summary>
+      <p>Orders are printed every Monday &amp; Thursday and handed over locally at school or football.</p>
+    </details>
+    <details>
+      <summary>How does payment work?</summary>
+      <p>Build your bag on the site and send your order via WhatsApp to lock in your spot for the next print batch. Pay via cash or bank transfer on drop-off.</p>
+    </details>
+    <details>
+      <summary>Can I request a custom poster?</summary>
+      <p>Yes—head to the Custom Studio page to message me your idea. Small tweaks using an existing template are £3, and custom builds from scratch start at £3.50.</p>
+    </details>
+  </section>
+
+  <!-- Basket Modal & Floating Bottom Bar -->
   <div class="modal" id="basketModal">
     <div class="side-header">
-      <strong>Your Poster Basket</strong>
+      <strong>Your XI Studio Bag</strong>
       <button class="close-btn" onclick="closeAll()">&times;</button>
     </div>
     <div id="basketItems"></div>
     <div class="total-box" id="totalBox"></div>
-    <a class="btn" id="checkoutBtn" href="#">Send Order via WhatsApp</a>
-  </div>
-
-  <div class="main">
-    <p class="sub">Printed fresh every Monday & Thursday • Local Drop-off</p>
-    <div class="banner">Deal: Any 2 Catalogue Posters for £5 (Normally £3 each)</div>
-    <div class="grid" id="poster-grid"></div>
+    <a class="btn-gold" id="checkoutBtn" style="width:100%; text-align:center;" href="#">Send Order via WhatsApp</a>
   </div>
 
   <div class="basket-bar" id="basketBar" onclick="openBasket()">
-    <span id="barCount">1 Poster in Basket</span>
-    <span id="barTotal">View Basket • £3.00 →</span>
+    <span id="barCount">1 Poster in Bag</span>
+    <span id="barTotal">View Bag • £3.00 →</span>
   </div>
   <script>
     const posters = [];
@@ -137,10 +259,20 @@
     for (let i = 1; i <= 10; i++) posters.push({ cat: "Cities", code: "CITY" + i, file: "CITY" + i + ".png" });
     for (let i = 1; i <= 6; i++) posters.push({ cat: "Streetwear", code: "STREET" + i, file: "STREET" + i + ".png" });
 
-    const grid = document.getElementById("poster-grid");
+    const areas = [
+      { name: "Football", count: "15 Prints", thumb: "FOOTBALL1.png" },
+      { name: "World Cup", count: "11 Prints", thumb: "FIFA (1).png" },
+      { name: "F1", count: "7 Circuits", thumb: "TRACK_001_MONACO.png" },
+      { name: "Boxing", count: "2 Prints", thumb: "BOXING_1.png" },
+      { name: "Cars", count: "8 Prints", thumb: "CAR1.png" },
+      { name: "Cities", count: "10 Prints", thumb: "CITY1.png" },
+      { name: "Streetwear", count: "6 Prints", thumb: "STREET1.png" }
+    ];
+
     const base = "https://" + "wa.me/447405776900?text=";
-    let currentCat = "ALL";
     let basket = [];
+
+    document.getElementById("customPageBtn").href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design for XI Studio.");
 
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("open");
@@ -153,6 +285,92 @@
       document.getElementById("overlay").classList.remove("open");
     }
 
+    function showPage(pageId) {
+      closeAll();
+      document.querySelectorAll(".page-view").forEach(function(p) { p.classList.remove("active"); });
+      document.getElementById(pageId).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      showPage("homePage");
+    }
+
+    function makeCard(p) {
+      const card = document.createElement("div");
+      card.className = "card";
+      const img = document.createElement("img");
+      img.src = encodeURI(p.file);
+      img.alt = p.code;
+      img.loading = "lazy";
+      const title = document.createElement("h3");
+      title.textContent = p.code;
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = "£3.00";
+      const addBtn = document.createElement("button");
+      addBtn.className = "btn-add";
+      addBtn.textContent = "+ Add to Bag";
+      addBtn.onclick = function() { addToBasket(p.code, addBtn); };
+      card.appendChild(img);
+      card.appendChild(title);
+      card.appendChild(price);
+      card.appendChild(addBtn);
+      return card;
+    }
+
+    function openCategory(cat) {
+      showPage("catPage");
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = "";
+      document.getElementById("catHeading").textContent = cat === "ALL" ? "All XI Studio Drops (59)" : cat + " Collection";
+      const list = cat === "ALL" ? posters : posters.filter(function(p) { return p.cat === cat; });
+      list.forEach(function(p) { grid.appendChild(makeCard(p)); });
+    }
+
+    function handleSearch() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      if (!q) return;
+      document.querySelectorAll(".page-view").forEach(function(p) { p.classList.remove("active"); });
+      document.getElementById("catPage").classList.add("active");
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = "";
+      document.getElementById("catHeading").textContent = "Search Results: \"" + q + "\"";
+      const matches = posters.filter(function(p) {
+        return p.code.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+      });
+      matches.forEach(function(p) { grid.appendChild(makeCard(p)); });
+    }
+
+    function buildHome() {
+      const aGrid = document.getElementById("areaGrid");
+      areas.forEach(function(a) {
+        const card = document.createElement("div");
+        card.className = "area-card";
+        card.onclick = function() { openCategory(a.name); };
+        const img = document.createElement("img");
+        img.src = encodeURI(a.thumb);
+        img.alt = a.name;
+        const info = document.createElement("div");
+        info.className = "area-info";
+        const h3 = document.createElement("h3");
+        h3.textContent = a.name;
+        const sp = document.createElement("span");
+        sp.textContent = a.count + " →";
+        info.appendChild(h3);
+        info.appendChild(sp);
+        card.appendChild(img);
+        card.appendChild(info);
+        aGrid.appendChild(card);
+      });
+
+      const fGrid = document.getElementById("featuredGrid");
+      ["FOOTBALL1", "FOOTBALL2", "FOOTBALL3", "CAR1"].forEach(function(code) {
+        const item = posters.find(function(p) { return p.code === code; });
+        if (item) fGrid.appendChild(makeCard(item));
+      });
+    }
+
     function calcPrice(count) {
       return (Math.floor(count / 2) * 5) + ((count % 2) * 3);
     }
@@ -160,11 +378,13 @@
     function addToBasket(code, btn) {
       basket.push(code);
       updateBasketUI();
-      btn.textContent = "Added ✓";
-      btn.style.background = "#4ade80";
+      btn.textContent = "Added to Bag ✓";
+      btn.style.borderColor = "#c8a951";
+      btn.style.color = "#c8a951";
       setTimeout(function() {
-        btn.textContent = "+ Add to Basket";
-        btn.style.background = "#fff";
+        btn.textContent = "+ Add to Bag";
+        btn.style.borderColor = "#444";
+        btn.style.color = "#fff";
       }, 700);
     }
 
@@ -182,8 +402,8 @@
       const bar = document.getElementById("basketBar");
       if (count > 0) {
         bar.classList.add("show");
-        document.getElementById("barCount").textContent = count + (count === 1 ? " Poster in Basket" : " Posters in Basket");
-        document.getElementById("barTotal").textContent = "View Basket • £" + total.toFixed(2) + " →";
+        document.getElementById("barCount").textContent = count + (count === 1 ? " Poster in Bag" : " Posters in Bag");
+        document.getElementById("barTotal").textContent = "View Bag • £" + total.toFixed(2) + " →";
       } else {
         bar.classList.remove("show");
       }
@@ -220,7 +440,7 @@
       totalBox.innerHTML = "";
 
       const mainLine = document.createElement("div");
-      mainLine.className = "total-main";
+      mainLine.style.fontWeight = "700";
       mainLine.textContent = "Total (" + count + (count === 1 ? " poster" : " posters") + "): £" + total.toFixed(2);
       totalBox.appendChild(mainLine);
 
@@ -237,73 +457,11 @@
       }
 
       const listText = basket.map(function(c) { return "- " + c; }).join("\n");
-      const msg = encodeURIComponent("Yo! Can you put me down for these posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
+      const msg = encodeURIComponent("Yo! Can you put me down for these XI Studio posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
       document.getElementById("checkoutBtn").href = base + msg;
     }
 
-    function render() {
-      grid.innerHTML = "";
-      const query = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = posters.filter(function(p) {
-        const matchCat = currentCat === "ALL" || p.cat === currentCat;
-        const matchSearch = p.code.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
-        return matchCat && matchSearch;
-      });
-
-      filtered.forEach(function(p) {
-        const card = document.createElement("div");
-        card.className = "card";
-        const img = document.createElement("img");
-        img.src = encodeURI(p.file);
-        img.alt = p.code;
-        img.loading = "lazy";
-        const title = document.createElement("h3");
-        title.textContent = p.code;
-        const price = document.createElement("div");
-        price.className = "price";
-        price.textContent = "£3.00";
-        const addBtn = document.createElement("button");
-        addBtn.className = "btn btn-add";
-        addBtn.textContent = "+ Add to Basket";
-        addBtn.onclick = function() { addToBasket(p.code, addBtn); };
-        card.appendChild(img);
-        card.appendChild(title);
-        card.appendChild(price);
-        card.appendChild(addBtn);
-        grid.appendChild(card);
-      });
-
-      const customCard = document.createElement("div");
-      customCard.className = "card";
-      const customBox = document.createElement("div");
-      customBox.className = "custom-box";
-      customBox.textContent = "Want a specific player, club, car, or custom idea?";
-      const customTitle = document.createElement("h3");
-      customTitle.textContent = "Custom Poster Design";
-      const customPrice = document.createElement("div");
-      customPrice.className = "price";
-      customPrice.textContent = "From £3.50";
-      const customBtn = document.createElement("a");
-      customBtn.className = "btn";
-      customBtn.textContent = "Request Custom";
-      customBtn.href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design.");
-      customCard.appendChild(customBox);
-      customCard.appendChild(customTitle);
-      customCard.appendChild(customPrice);
-      customCard.appendChild(customBtn);
-      grid.appendChild(customCard);
-    }
-
-    function selectCat(cat, btn) {
-      currentCat = cat;
-      document.getElementById("searchInput").value = "";
-      document.querySelectorAll(".cat-btn").forEach(function(b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      render();
-      closeAll();
-    }
-
-    render();
+    buildHome();
   </script>
 </body>
 </html>
