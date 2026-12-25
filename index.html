@@ -151,12 +151,12 @@
       <div>
         <div class="kicker">THE XI STUDIO COLLECTION</div>
         <h1>Build Your Set.<br>Any 2 Posters for £5.</h1>
-        <p>Curated A4 wall prints across football, motorsport, streetwear, and cities. Printed fresh every Monday &amp; Thursday for local drop-off.</p>
+        <p>Curated A4 wall prints across football, motorsport, streetwear, and cities. Printed fresh every Tuesday &amp; Thursday for local drop-off.</p>
         <button class="btn-gold" onclick="openCategory('ALL')">BROWSE ALL 59 DESIGNS</button>
       </div>
       <div class="hero-showcase">
-        <img src="FOOTBALL1.png" alt="Featured Football Print">
-        <img src="FOOTBALL3.png" alt="Featured Legacy Print">
+        <img src="STREET2.png" alt="Featured Streetwear Print">
+        <img src="CAR2.png" alt="Featured Car Print">
       </div>
     </section>
 
@@ -365,7 +365,7 @@
       });
 
       const fGrid = document.getElementById("featuredGrid");
-      ["FOOTBALL1", "FOOTBALL2", "FOOTBALL3", "CAR1"].forEach(function(code) {
+      ["FOOTBALL1", "CITY10", "FIFA (11)", "CAR1"].forEach(function(code) {
         const item = posters.find(function(p) { return p.code === code; });
         if (item) fGrid.appendChild(makeCard(item));
       });
