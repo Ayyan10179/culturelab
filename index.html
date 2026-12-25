@@ -364,7 +364,7 @@
 
     const base = "https://" + "wa.me/447405776900?text=";
     let basket = [];
-    document.getElementById("customPageBtn").href = base + encodeURIComponent("Yo! I want to ask about a custom A4 poster design for CULTURELAB.");
+    document.getElementById("customPageBtn").href = base + encodeURIComponent("Hello! I want to ask about a custom A4 poster design for CULTURELAB.");
 
     function getDisplayTitle(code) { return TITLES[code] || code; }
 
@@ -570,7 +570,7 @@
         totalBox.appendChild(tipLine);
       }
       const listText = basket.map(function(c) { return "- " + getDisplayTitle(c) + " [" + c + "]"; }).join("\n");
-      const msg = encodeURIComponent("Yo! Can you put me down for these CULTURELAB posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
+      const msg = encodeURIComponent("Hello! Can you put me down for these CULTURELAB posters in the next print batch:\n" + listText + "\nTotal: £" + total.toFixed(2));
       document.getElementById("checkoutBtn").href = base + msg;
     }
 
