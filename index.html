@@ -218,7 +218,9 @@
       "FOOTBALL1": "BEST SELLER",
       "CITY7": "MOST HYPED",
       "FOOTBALL3": "POPULAR",
-      "CAR1": "NEW DROP"
+      "CAR1": "NEW DROP",
+      "STREET3": "TOP RATED",
+      "FIFA11": "EDITORS'PICK"
     };
 
     const TITLES = {
@@ -447,7 +449,7 @@
         aGrid.appendChild(card);
       });
       const fGrid = document.getElementById("featuredGrid");
-      ["FOOTBALL1", "FOOTBALL2", "FOOTBALL3", "CAR1"].forEach(function(code) {
+      ["FIFA (11)", "CITY7", "FOOTBALL3", "CAR1"].forEach(function(code) {
         const item = posters.find(function(p) { return p.code === code; });
         if (item) fGrid.appendChild(makeCard(item));
       });
